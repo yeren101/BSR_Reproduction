@@ -1,0 +1,41 @@
+{
+  "repo": "dongyp13/Translation-Invariant-Attacks",
+  "commit": "c3ae1ba061ff19cd12a1345edf6fc13c1d26b002",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha": "879d4755cab6525f77b963e946e2e6d40b9c0afb",
+      "size": 11343
+    },
+    {
+      "path": "README.md",
+      "sha": "c232eb6190f1e170d08a31a6e7ce351a35afffa3",
+      "size": 3505
+    },
+    {
+      "path": "attack_iter.py",
+      "sha": "df9b1058effa3e46ba39320bd6bcc43996ea2853",
+      "size": 9423
+    },
+    {
+      "path": "attack_vgg16_mim.py",
+      "sha": "549f3ff9cf3a2026d86800f09b137003c5723845",
+      "size": 6293
+    },
+    {
+      "path": "dataset/README.md",
+      "sha": "45fe5fc333fd2511dbd069af68763256c38adde2",
+      "size": 2404
+    },
+    {
+      "path": "dataset/download_images.py",
+      "sha": "20bb579c0357968b5256deb6f7fcee5368b21eae",
+      "size": 3544
+    },
+    {
+      "path": "nets/mobilenet_v1.md",
+      "sha": "342f30561156c812785b3f6191d18884a0701656",
+      "size": 3961
+    }
+  ]
+}

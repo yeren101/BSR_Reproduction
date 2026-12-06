@@ -1,0 +1,269 @@
+BSR 中文详注版代码阅读指南
+
+一、推荐顺序
+1. notebooks/00：确认静态检查、环境准备和GPU验证分别代表什么。
+2. notebooks/01：分块、打乱、旋转，然后看真实扰动优化入口。
+3. notebooks/02：论文表格、防御、缺失项和结果状态。
+4. notebooks/03：当前每组100张的三组配对实验。
+5. notebooks/04：结果检查、完整导出和下载核验。
+
+二、从哪里追到真正执行的代码
+notebooks的run()在项目目录调用子进程，tf_run()指定bsr-tf25。
+论文单源入口：scripts/run_table12.py / run.sh -> attack_table12.py或runtime入口。
+组合与集成：run_remaining.py -> attack_extended.py -> evaluate_all.py -> evaluate.py。
+三组配对：paired_subject_assets.py -> run_paired_bsr.py -> attack_table12.py -> evaluate_all.py。
+容器入口：container/entrypoint.sh；环境：bootstrap.sh；下载：resources.sh。
+
+三、BSR数值计算要点
+输入PNG为0–255，送入分类器前用x/127.5-1变成[-1,1]。
+所以代码eps=32/255对应PNG像素域最大改动16，不能当成预算翻倍。
+N=20是每轮变换副本数；T=10是迭代轮数；二者不等于训练分类器次数。
+max_angles=0.2传给截断正态标准差，单位弧度，不是均匀±24度。
+作者NumPy分块长度/置换在图构建时取样，TensorFlow角度在图运行时取样。
+梯度按每图平均绝对值归一化，动量系数1，再符号更新、投影。
+gradient_chunk=8降低分类器前后向峰值显存，正式副本数仍为20。
+零范数按所选policy处理；NaN、Inf和保存后超预算仍报错，不静默忽略。
+
+四、100张配对实验
+03 Notebook中N_SUBJECTS=100，load_protocol只改变数据规模。
+25个类别，每类4个主体，每类在四个象限各放1个，合计每象限25张。
+实验1白底；实验3相关背景。二者共享完全相同的前景RGB、大小、掩码和位置。
+实验2重新检测/分割实验1的主体，居中放大，最长边为画布的88%，不是面积88%。
+SDXL-Turbo生成，GroundingDINO定位，SAM2.1分割。实际质量需审核5张联系表。
+固定主体不能根据攻击ASR筛选；语义相关背景也不能仅凭提示词宣称保证。
+每组4个源分别生成，4个目标分别评测，总共48项，含12白盒和36迁移。
+
+五、怎样理解结果
+ASR_all：真实标签错分数/全部图像数；100张时1张对应1个百分点。
+ASR_clean_correct：只在该条件原本分类正确的子集上统计。
+ASR_common_clean_correct：三组共同干净正确子集，方便比较背景/居中的影响。
+paired_deltas：实验2减实验1、实验3减实验1，单位百分点。
+COMPLETE、FINISHED_WITH_GAPS、running含义不同。失败格不是0%，缺防御时不算完整均值。
+论文参考值来自configs/paper_asr.json；没有真实运行就没有容器实测ASR。
+
+六、目录和数据下载
+代码位于/opt/bsr/project，数据和结果通过链接写到/home/jovyan/work/bsr。
+配对干净图、掩码、原始生成图和审核记录：assets/paired_bsr_100/。
+逐图预测、48项汇总和矩阵：runs/paired_bsr_100/；裁切旋转样本：samples/或运行samples/。
+container/export_results.py会导出生成数据、结果、日志、Notebook、配置和代码。
+预训练权重、Python环境缓存不导出；内部MANIFEST与外部sha256用于下载后核验。
+
+七、修改边界
+project/upstream和project/vendor保留作者/第三方内容，不对其重写或美化。
+中文说明位于自有入口和Notebook，便于区分论文原代码、适配层及新增实验。
+注释与排版会改变文件哈希，因此旧未完成run请继续使用原镜像，避免断点协议冲突。
+本次不宣称已在Docker或GPU上完成实验；静态、CPU与镜像结构验证范围见VALIDATION。
+
+八、逐文件索引
+
+adaptive_geometry.py：自适应分块的几何运算
+  输入热图、特征和可选部位框，输出切割坐标与可微分图像变换。
+  这是新增方法的实现，不属于作者原始随机BSR。
+
+assets.py：数据核验及小样本准备
+  读取原始清单、检查文件哈希，并按明确数量建立smoke数据。
+  smoke用于检查能否运行，不能代替正式千图结果。
+
+attack_extended.py：组合方法和四模型集成攻击
+  读取方法名称、源模型和数据，输出对抗PNG、配置与代码快照。
+  顺序按名称执行；TI在反向传播中卷积梯度，paper_exact=False。
+
+attack_table12.py：单源攻击的核心图计算
+  加载固定的作者变换函数和分类器，逐批优化输入扰动并保存PNG。
+  不训练模型权重；BSR使用20份变换、10轮优化，默认源预测标签。
+
+audit_results.py：逐图复算与论文对照
+  读取运行目录、预测CSV和指标JSON，按样本身份与配置匹配论文单元格。
+  完整千图、缩短诊断、PAM缺失和未测结果必须分别记录。
+
+build_attention_cache.py：新增裁切方法的注意力缓存
+  使用指定源模型的干净图建立热图和特征缓存。
+  缓存需与模型及数据目录相匹配，不能借用目标模型信息。
+
+build_notebooks.py：Notebook源码生成器
+  将阅读说明、参数开关和真实脚本调用写成5份Notebook。
+  默认所有下载、安装与GPU运行开关关闭，避免打开文件就触发实验。
+
+build_portable_image.py：可加载Docker归档构建
+  核对基础镜像digest和每层diff_id，添加应用层并写出Docker manifest。
+  未执行的RUN不会假称已完成，深度学习环境仍在容器运行时准备。
+
+check_checkpoints.py：TF检查点结构核验
+  检查模型文件与变量命名是否符合加载约定。
+  文件可读不等于干净准确率或攻击ASR已经验证。
+
+clean_baseline.py：干净图像基线评测
+  加载指定分类器，对干净图像记录预测、正确数和准确率。
+  后续条件ASR需要参考干净预测，避免把原本错分计作攻击新效果。
+
+clean_defenses.py：防御方法的干净基线
+  在未加攻击扰动的输入上评测防御和分类器。
+  随机防御可能弃权，需保留原始记录并明确分母。
+
+defense_tf.py：TensorFlow防御预处理
+  封装FD、JPEG、位深等处理，并输出交给分类器的图像。
+  预处理后的像素差不是原始攻击扰动；扰动约束要在防御前检查。
+
+defense_torch.py：PyTorch学习式防御
+  加载HGD或随机平滑等模型，返回干净与对抗输入的预测。
+  独立环境避免升级TF旧依赖，RS弃权不能悄悄忽略。
+
+download_assets.py：论文数据和分类器下载
+  按资源清单下载文件并校验哈希。
+  下载中间文件不能当成完整权重；不会启动攻击。
+
+download_paired_models_local.py：在本地准备生成与分割模型
+  读取固定版本的模型资源，分段下载以供传往服务器。
+  与实际攻击的四个TF分类器权重分开管理。
+
+download_paired_pip_local.py：本地准备配对环境的Linux依赖
+  解析并下载目标Python/Linux平台对应的wheel。
+  不能把Windows安装目录直接复制到Linux当成可用环境。
+
+download_segmented.py：分段资源下载
+  按字节范围获取大文件并核对最终完整性。
+  重试和续传只处理网络故障，不能跳过校验。
+
+evaluate.py：单个目标分类器的真实评测
+  读取保存的对抗PNG及其干净配对图，输出逐图CSV和统计JSON。
+  ASR_all用全部图像作分母，ASR_clean_correct只用干净分类正确子集。
+
+evaluate_all.py：目标模型评测调度
+  逐个启动evaluate.py，减少同时加载多模型造成的显存占用。
+  目标模型列表决定矩阵列数，不代表这些模型都参与攻击生成。
+
+evaluate_cat_crops.py：猫主体裁切诊断
+  比较指定开发样本上的主体框与分块位置。
+  该开发诊断不属于100张新生成配对实验的正式ASR。
+
+evaluate_cut_pilot.py：分块策略的小规模先导评测
+  读取少量输入并比较不同切割策略。
+  先导结果用于调试，不能替代固定评测集结论。
+
+export.py：项目结果归档
+  流式打包实验数据、样本和结果，支持校验及分块输出。
+  权重和环境缓存按规则排除，导出前应确认结果不再变化。
+
+export_results.py：容器持久化数据完整导出
+  归档运行、生成数据、Notebook和代码，输出逐文件清单与压缩包哈希。
+  包含100张配对数据；排除预训练权重与环境缓存，支持stdout流式下载。
+
+fetch_defense_assets.py：防御权重下载
+  从已记录的作者来源取得HGD、NRP等权重。
+  只下载资源，防御评测需要相应环境和分类器。
+
+fetch_rs_checkpoint.py：随机平滑模型权重提取
+  从远程归档读取需要的RS检查点。
+  避免把整个大归档复制多份，仍需检查目标文件是否完整。
+
+finalize_offline_server.py：离线部署清单定稿
+  汇总已下载环境包、资源与校验信息。
+  清单只说明交付范围，不代表服务器已完成GPU实验。
+
+finalize_paired_incremental.py：配对实验增量打包
+  区分旧缓存可复用内容和新增代码、环境包及模型。
+  减少重复上传，安装目标与原运行目录保持隔离。
+
+install_paired_incremental.py：配对环境隔离安装
+  审计旧资源并安装到新前缀，尽量复用现有离线包。
+  不覆盖正在运行的旧项目或其Python环境。
+
+integrate_assets.py：资源解包与目录整合
+  将已校验的数据和模型整理到约定目录。
+  先验证源文件，再复制或链接，避免混入半下载文件。
+
+operator_check.py：无分类器权重的真实BSR检查
+  调用作者变换，检查张量形状和反向梯度的有限性。
+  只用2副本降低诊断成本，不计算ASR，不等同正式20副本实验。
+
+package_deployment.py：部署包生成
+  按代码、数据和防御资源的边界建立ZIP与校验清单。
+  输出可传输部署材料，不执行远程服务器命令。
+
+paired_geometry.py：配对实验的像素与位置控制
+  生成平衡计划、放置主体并与背景合成；load_protocol选择样本量。
+  实验1与3复用同一主体RGB和掩码，实验2有意改变主体几何。
+
+paired_subject_assets.py：生成、识别、分割和三组配对数据
+  按stage分别运行SDXL、GroundingDINO和SAM2，保存图像、检测记录和审核清单。
+  每组100张需--count 100；类别和背景语义仍需人工审阅。
+
+prepare_code.py：固定作者代码的兼容准备
+  从上游快照生成适配TF2.5兼容图模式的运行文件。
+  修改来源、命名和兼容层均应留痕，不悄悄替换论文算法。
+
+prepare_defenses.py：第三方防御代码的兼容整理
+  准备防御入口、依赖适配及运行目录。
+  代码已准备不等于权重齐备或防御ASR已完成。
+
+prepare_nips_weights.py：NIPS防御权重命名准备
+  处理预训练检查点，使变量作用域与实际防御网络对应。
+  原始权重来源及变换后的变量对应需可核查。
+
+prepare_offline_server.py：服务器离线材料准备
+  下载并整理目标Linux的Conda包和防御依赖。
+  仅准备部署材料，不代表创建了可运行GPU环境。
+
+prepare_offline_tf25.py：TF2.5离线环境包准备
+  固定Python、CUDA、cuDNN与pip依赖并核验下载完整性。
+  旧TF环境版本严格约束，不直接安装最新依赖覆盖。
+
+prepare_paired_models.py：配对实验模型下载入口
+  下载固定revision的SDXL、GroundingDINO和SAM2权重及SAM源码。
+  HF_ENDPOINT可覆盖镜像地址；校验完整权重后才能生成图像。
+
+recover_export.py：校验并恢复完整或分块归档
+  按清单合并读取分块，检查成员哈希并恢复数据。
+  不能把缺块、半包或路径越界的成员当成可恢复结果。
+
+remaining_failures.py：实验子进程错误分类
+  记录命令日志，把明确GPU OOM与其他执行错误区分开。
+  继续OOM只跳过该项，其他错误仍需停止并定位。
+
+render_adaptive_samples.py：裁切与旋转的可视化
+  读取切割记录和原图，输出便于检查的分块示意。
+  示意图不等于捕获了攻击迭代中每个真实梯度输入。
+
+resume_core_suite.py：基础实验断点续跑
+  结合完成标记、图像数量和指标校验复用已有完整运行。
+  不得仅凭目录存在就判定成功，也不得与其他GPU任务冲突。
+
+retry_failed_numeric.py：数值失败的定向重试
+  读取失败诊断，只重跑指定问题配置。
+  保留失败现场，NaN或越界图像不能直接保存并计入ASR。
+
+run_defense.py：单项防御评测总入口
+  先建立干净与对抗配对输入，再调用对应TF或Torch实现并汇总。
+  报告弃权及条件ASR，不把只有部分防御的结果算作完整八防御平均。
+
+run_paired_bsr.py：三组配对实验的攻击和统计
+  验证人工审核清单，运行12组BSR，输出48项ASR及配对差值。
+  --count 100对应独立目录；对角线12项白盒，另36项是迁移评测。
+
+run_remaining.py：论文剩余表格的调度与恢复
+  默认只打印计划；--execute才执行，按协议哈希管理状态和结果。
+  PAM保留缺失，OOM与完整成功区分记录，组合采用用户授权补充协议。
+
+run_table12.py：论文表1/2的任务入口
+  生成源模型与攻击方法的任务组合，并按需启动执行。
+  先看计划与缺失项，再决定实际运行。
+
+samples.py：原始BSR算子样本导出
+  保存原图、随机分块、旋转块和拼接图以及对应元数据。
+  用于解释算子，不能当作最终对抗PNG或ASR结果。
+
+summarize.py：已有指标的轻量汇总
+  读取已落盘metrics文件并导出便于比较的表。
+  没有原始记录的格子应缺失，不填示意数字。
+
+verify.py：容器静态与可选算子核验
+  默认检查Notebook、Python语法和JSON；显式--cpu/--gpu才运行TF。
+  静态PASS不表示GPU可用、环境安装完成或论文ASR复现成功。
+
+verify_export.py：结果导出包核验
+  检查归档成员、体积及哈希是否与清单一致。
+  下载后先核验，再决定是否清理服务器原数据。
+
+verify_formal_pixels.py：正式对抗PNG的像素核验
+  按同名原图逐像素检查uint8域L∞扰动。
+  此核验独立于ASR，不因模型错分就放宽ε约束。

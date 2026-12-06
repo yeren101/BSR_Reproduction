@@ -1,0 +1,5 @@
+# Preserve third-party source bytes; shell entrypoints must stay LF.
+* -text
+*.sh text eol=lf
+Dockerfile text eol=lf
+*.whl binary

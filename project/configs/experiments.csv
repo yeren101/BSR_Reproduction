@@ -1,0 +1,58 @@
+﻿paper_item,source,method,targets,status
+Table1,inception_v3,DIM,7 models,adapter_CPU_tested_GPU_pending
+Table1,inception_v3,TIM,7 models,adapter_CPU_tested_GPU_pending
+Table1,inception_v3,SIM,7 models,adapter_CPU_tested_GPU_pending
+Table1,inception_v3,Admix,7 models,adapter_CPU_tested_GPU_pending
+Table1,inception_v3,PAM,7 models,blocked_PAM_author_implementation_missing
+Table1,inception_v3,BSR,7 models,adapter_CPU_tested_GPU_pending
+Table1,inception_v4,DIM,7 models,adapter_CPU_tested_GPU_pending
+Table1,inception_v4,TIM,7 models,adapter_CPU_tested_GPU_pending
+Table1,inception_v4,SIM,7 models,adapter_CPU_tested_GPU_pending
+Table1,inception_v4,Admix,7 models,adapter_CPU_tested_GPU_pending
+Table1,inception_v4,PAM,7 models,blocked_PAM_author_implementation_missing
+Table1,inception_v4,BSR,7 models,adapter_CPU_tested_GPU_pending
+Table1,inception_resnet_v2,DIM,7 models,adapter_CPU_tested_GPU_pending
+Table1,inception_resnet_v2,TIM,7 models,adapter_CPU_tested_GPU_pending
+Table1,inception_resnet_v2,SIM,7 models,adapter_CPU_tested_GPU_pending
+Table1,inception_resnet_v2,Admix,7 models,adapter_CPU_tested_GPU_pending
+Table1,inception_resnet_v2,PAM,7 models,blocked_PAM_author_implementation_missing
+Table1,inception_resnet_v2,BSR,7 models,adapter_CPU_tested_GPU_pending
+Table1,resnet_v2,DIM,7 models,adapter_CPU_tested_GPU_pending
+Table1,resnet_v2,TIM,7 models,adapter_CPU_tested_GPU_pending
+Table1,resnet_v2,SIM,7 models,adapter_CPU_tested_GPU_pending
+Table1,resnet_v2,Admix,7 models,adapter_CPU_tested_GPU_pending
+Table1,resnet_v2,PAM,7 models,blocked_PAM_author_implementation_missing
+Table1,resnet_v2,BSR,7 models,adapter_CPU_tested_GPU_pending
+Table2,inception_v3,BSR-DIM,6 blackbox,adapter_CPU_tested_author_combination_unconfirmed
+Table2,inception_v3,BSR-TIM,6 blackbox,adapter_CPU_tested_author_combination_unconfirmed
+Table2,inception_v3,BSR-SIM,6 blackbox,adapter_CPU_tested_author_combination_unconfirmed
+Table2,inception_v3,BSR-Admix,6 blackbox,adapter_CPU_tested_author_combination_unconfirmed
+Table2,inception_v3,BSR-PAM,6 blackbox,blocked_PAM_author_implementation_missing
+Table2,inception_v3,Admix-TI-DIM,6 blackbox,adapter_CPU_tested_GPU_pending
+Table2,inception_v3,PAM-TI-DIM,6 blackbox,blocked_PAM_author_implementation_missing
+Table2,inception_v3,BSR-TI-DIM,6 blackbox,adapter_CPU_tested_author_combination_unconfirmed
+Table2,inception_v3,BSR-SI-TI-DIM,6 blackbox,adapter_CPU_tested_author_combination_unconfirmed
+Table3,4_source_ensemble,DIM,7 models,missing_ensemble_protocol_and_code
+Table3,4_source_ensemble,TIM,7 models,missing_ensemble_protocol_and_code
+Table3,4_source_ensemble,SIM,7 models,missing_ensemble_protocol_and_code
+Table3,4_source_ensemble,Admix,7 models,missing_ensemble_protocol_and_code
+Table3,4_source_ensemble,PAM,7 models,missing_ensemble_protocol_and_code
+Table3,4_source_ensemble,BSR,7 models,missing_ensemble_protocol_and_code
+Table3,4_source_ensemble,Admix-TI-DIM,7 models,missing_ensemble_protocol_and_code
+Table3,4_source_ensemble,PAM-TI-DIM,7 models,missing_ensemble_protocol_and_code
+Table3,4_source_ensemble,BSR-TI-DIM,7 models,missing_ensemble_protocol_and_code
+Table3,4_source_ensemble,BSR-SI-TI-DIM,7 models,missing_ensemble_protocol_and_code
+Table4,reuse_Table3,Admix-TI-DIM,8 defenses,defense_adapters_deployed_FD_border_and_BSR_ensemble_protocol_pending
+Table4,reuse_Table3,PAM-TI-DIM,8 defenses,defense_adapters_deployed_FD_border_and_BSR_ensemble_protocol_pending
+Table4,reuse_Table3,BSR-TI-DIM,8 defenses,defense_adapters_deployed_FD_border_and_BSR_ensemble_protocol_pending
+Table4,reuse_Table3,BSR-SI-TI-DIM,8 defenses,defense_adapters_deployed_FD_border_and_BSR_ensemble_protocol_pending
+Fig3,inception_v3,MI,6 blackbox,engineering_ablation_gpu_pending
+Fig3,inception_v3,BS,6 blackbox,engineering_ablation_gpu_pending
+Fig3,inception_v3,BR,6 blackbox,engineering_ablation_gpu_pending
+Fig3,inception_v3,BSR,6 blackbox,engineering_ablation_gpu_pending
+Fig4,inception_v3,BSR scan n,6 blackbox,exact_grid_or_angle_protocol_pending
+Fig4,inception_v3,BSR scan N,6 blackbox,exact_grid_or_angle_protocol_pending
+Fig4,inception_v3,BSR scan tau,6 blackbox,exact_grid_or_angle_protocol_pending
+Fig1,see_report,see_report,see_report,missing_supplement_or_visualization_protocol
+Fig2,see_report,see_report,see_report,missing_supplement_or_visualization_protocol
+Appendix,see_report,see_report,see_report,appendix_retrieved_results_only_no_missing_recipes_resolved

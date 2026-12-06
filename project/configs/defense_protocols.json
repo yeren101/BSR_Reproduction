@@ -1,0 +1,50 @@
+[
+  {
+    "method": "HGD",
+    "implementation": "author_adapter_deployed_CPU_tested",
+    "strict_BSR_Table4": false,
+    "reason": "BSR exact variant/classifier or ensemble source recipe not fully disclosed"
+  },
+  {
+    "method": "R&P",
+    "implementation": "author_adapter_deployed_CPU_tested",
+    "strict_BSR_Table4": false,
+    "reason": "BSR exact variant/classifier or ensemble source recipe not fully disclosed"
+  },
+  {
+    "method": "NIPS-r3",
+    "implementation": "author_adapter_deployed_CPU_tested",
+    "strict_BSR_Table4": false,
+    "reason": "BSR exact variant/classifier or ensemble source recipe not fully disclosed"
+  },
+  {
+    "method": "Bit-RD",
+    "implementation": "author_adapter_deployed_CPU_tested",
+    "strict_BSR_Table4": false,
+    "reason": "BSR exact variant/classifier or ensemble source recipe not fully disclosed"
+  },
+  {
+    "method": "JPEG",
+    "implementation": "author_adapter_deployed_CPU_tested",
+    "strict_BSR_Table4": false,
+    "reason": "BSR exact variant/classifier or ensemble source recipe not fully disclosed"
+  },
+  {
+    "method": "FD",
+    "implementation": "blocked_299_border_protocol",
+    "strict_BSR_Table4": false,
+    "reason": "FD border rule unavailable"
+  },
+  {
+    "method": "RS",
+    "implementation": "author_adapter_deployed_CPU_tested",
+    "strict_BSR_Table4": false,
+    "reason": "BSR exact variant/classifier or ensemble source recipe not fully disclosed"
+  },
+  {
+    "method": "NRP",
+    "implementation": "author_adapter_deployed_CPU_tested",
+    "strict_BSR_Table4": false,
+    "reason": "BSR exact variant/classifier or ensemble source recipe not fully disclosed"
+  }
+]

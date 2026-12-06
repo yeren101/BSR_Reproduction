@@ -1,0 +1,11 @@
+{
+  "cohort_labels": [282, 283, 284, 285, 286],
+  "coordinate_system": "Approximate visible landmarks marked by visual inspection of the original 299 x 299 PNGs before running the detector or classifier. Origin top left; left/right refer to image x. Ear tips clipped by the frame use the visible edge.",
+  "points_xy": {
+    "ILSVRC2012_val_00010711.png": {"left_ear": [133, 60], "right_ear": [257, 46], "left_eye": [183, 133], "right_eye": [233, 123], "nose": [213, 161]},
+    "ILSVRC2012_val_00047925.png": {"left_ear": [114, 27], "right_ear": [277, 1], "left_eye": [176, 105], "right_eye": [227, 101], "nose": [199, 145]},
+    "ILSVRC2012_val_00024500.png": {"left_ear": [48, 14], "right_ear": [142, 8], "left_eye": [78, 59], "right_eye": [117, 57], "nose": [99, 70]},
+    "ILSVRC2012_val_00036290.png": {"left_ear": [23, 42], "right_ear": [210, 0], "left_eye": [104, 177], "right_eye": [182, 151], "nose": [153, 226]},
+    "ILSVRC2012_val_00023871.png": {"left_ear": [5, 187], "right_ear": [90, 1], "left_eye": [110, 210], "right_eye": [145, 139], "nose": [161, 215]}
+  }
+}

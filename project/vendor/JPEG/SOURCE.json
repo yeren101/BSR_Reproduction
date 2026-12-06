@@ -1,0 +1,182 @@
+{
+  "repo": "facebookarchive/adversarial_image_defenses",
+  "folder": "JPEG",
+  "commit": "55bf56ddb017535fb6630a746c6f946202336052",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha": "6b28d560c9cbbb829dec5bf3eb23f8ddae46d697",
+      "size": 19332
+    },
+    {
+      "path": "README.md",
+      "sha": "470e87bb408ef7f190a2a7cb520c7b44cadeb443",
+      "size": 14204
+    },
+    {
+      "path": "adversarial/__init__.py",
+      "sha": "862b6bd95509f25d2c0a6d4402cbbb1aaec48232",
+      "size": 468
+    },
+    {
+      "path": "adversarial/classify_images.py",
+      "sha": "9d76465c81d8c8cafe7b911e7d9ec964f014426a",
+      "size": 6878
+    },
+    {
+      "path": "adversarial/examples/demo.py",
+      "sha": "a61e9563aec04516e319370761b505369aa15a9c",
+      "size": 5016
+    },
+    {
+      "path": "adversarial/gen_adversarial_images.py",
+      "sha": "25dc701042021e46bb4893efd1fd9c9dfd76ad22",
+      "size": 10833
+    },
+    {
+      "path": "adversarial/gen_tar_index.py",
+      "sha": "80705d9f9c9d933956cbcc2ef6442bb88e6d9bb4",
+      "size": 1487
+    },
+    {
+      "path": "adversarial/gen_transformed_images.py",
+      "sha": "fa20c485dc5dbd19f8e57c7bae13f8b2ade50b61",
+      "size": 8418
+    },
+    {
+      "path": "adversarial/index_patches.py",
+      "sha": "7d72e64ca919a54e0f7139c0b824a8f7267cb2c0",
+      "size": 4026
+    },
+    {
+      "path": "adversarial/lib/__init__.py",
+      "sha": "b926d2857adb2974d6e65a65adaf31c713d228c8",
+      "size": 341
+    },
+    {
+      "path": "adversarial/lib/adversary.py",
+      "sha": "5e3d6ebc76489a22f4b9ce90680d68458f2737ff",
+      "size": 16895
+    },
+    {
+      "path": "adversarial/lib/constants.py",
+      "sha": "c2dbba87edf992f613e87dea065862a648b56362",
+      "size": 5944
+    },
+    {
+      "path": "adversarial/lib/convnet.py",
+      "sha": "42b40f9daf22c5ead018a39d7ec571c93249c826",
+      "size": 5073
+    },
+    {
+      "path": "adversarial/lib/dataset.py",
+      "sha": "ea22cd1f25d9d6140ce71e79c33e3a9f8550f00e",
+      "size": 6976
+    },
+    {
+      "path": "adversarial/lib/datasets/__init__.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "adversarial/lib/datasets/dataset_classes_folder.py",
+      "sha": "e0f962e248dfebfadb911e33e671b85a07589ed2",
+      "size": 3399
+    },
+    {
+      "path": "adversarial/lib/datasets/sub_dataset_folder.py",
+      "sha": "0e6d6df52a53d3e402a8abbf37ca2cef73e61cab",
+      "size": 1182
+    },
+    {
+      "path": "adversarial/lib/datasets/sub_dataset_tarfolder.py",
+      "sha": "55d63f40e8bbc704c6199d63a42666ecd7c7ac84",
+      "size": 1295
+    },
+    {
+      "path": "adversarial/lib/datasets/tar_metadata.py",
+      "sha": "f1dfb04b0da02995a432a215e0d6b03ea5b5b9f1",
+      "size": 1993
+    },
+    {
+      "path": "adversarial/lib/datasets/tarfolder.py",
+      "sha": "505f894ef7b5f62519bc807d91283e8d7daaffdf",
+      "size": 10307
+    },
+    {
+      "path": "adversarial/lib/datasets/transform_dataset.py",
+      "sha": "a3be90f040a9c5560d9b4789fded023bca5f0f8c",
+      "size": 1698
+    },
+    {
+      "path": "adversarial/lib/defenses.py",
+      "sha": "b0b4c5ebb1f410b09b8038dab27fbd9fb695cf51",
+      "size": 4336
+    },
+    {
+      "path": "adversarial/lib/model.py",
+      "sha": "e3981747bb3cd7d75bfbe1eb836f8af044be9e38",
+      "size": 4538
+    },
+    {
+      "path": "adversarial/lib/models/__init__.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "adversarial/lib/opts.py",
+      "sha": "aaccd08cf677697625415bb65a660b4f00962f7c",
+      "size": 16365
+    },
+    {
+      "path": "adversarial/lib/paths.py",
+      "sha": "01d4650e5779241d8be993ddef3212f60cdc4425",
+      "size": 6146
+    },
+    {
+      "path": "adversarial/lib/transformations/__init__.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "adversarial/lib/transformations/quilting.py",
+      "sha": "8d456a122a86ed0e385a82cedcfe2b4664e46b8d",
+      "size": 7256
+    },
+    {
+      "path": "adversarial/lib/transformations/quilting_fast.py",
+      "sha": "f79c75e4db692c7fe74d426cbe3b5f9a60909858",
+      "size": 4110
+    },
+    {
+      "path": "adversarial/lib/transformations/transformation_helper.py",
+      "sha": "8dd394b8b5bccefbab48812cd32f67cd199179d9",
+      "size": 3607
+    },
+    {
+      "path": "adversarial/lib/transformations/transforms.py",
+      "sha": "a7a3b3b8c3fe47635c9b73e2b96a24c1e014d55a",
+      "size": 5151
+    },
+    {
+      "path": "adversarial/lib/transformations/tvm.py",
+      "sha": "fd73f070f85bce0d0953372085efb3d5890b7e97",
+      "size": 5413
+    },
+    {
+      "path": "adversarial/lib/util.py",
+      "sha": "27e4d8d71c93c80293554b14f80acf2bbfe4c70d",
+      "size": 4064
+    },
+    {
+      "path": "adversarial/train_model.py",
+      "sha": "fc7f9e5d7fae09b749b99b441b632c5cd05fbd0a",
+      "size": 4671
+    },
+    {
+      "path": "setup.py",
+      "sha": "48fdf1c98cf9293880383ec33e8fd3c722cc04b4",
+      "size": 5315
+    }
+  ]
+}

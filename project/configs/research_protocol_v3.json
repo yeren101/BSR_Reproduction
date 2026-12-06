@@ -1,0 +1,138 @@
+{
+  "date": "2026-12-03",
+  "authority": "user authorized method-name order and reasonable explicit defaults",
+  "paper_exact": false,
+  "tables": {
+    "2": {
+      "source": "inception_v3",
+      "available_attacks": 7
+    },
+    "3": {
+      "source": "ensemble",
+      "available_attacks": 8
+    },
+    "4": {
+      "source": "ensemble",
+      "available_attack_rows": 3,
+      "defenses_per_row": 8
+    },
+    "5": {
+      "source": "inception_v4",
+      "available_attacks": 7
+    },
+    "6": {
+      "source": "inception_resnet_v2",
+      "available_attacks": 7
+    },
+    "7": {
+      "source": "resnet_v2",
+      "available_attacks": 7
+    }
+  },
+  "defaults": {
+    "epsilon_uint8": 16,
+    "iterations": 10,
+    "momentum": 1,
+    "copies": 20,
+    "blocks": 2,
+    "angle_stddev_rad": 0.2,
+    "ti_kernel": 7,
+    "di_probability": 0.5,
+    "si_scales": [
+      1,
+      0.5,
+      0.25,
+      0.125,
+      0.0625
+    ],
+    "admix_images": 3,
+    "admix_strength": 0.2,
+    "gradient_chunk": 8,
+    "zero_gradient_policy": "zero",
+    "ensemble_fusion": "equal average CE, clean labels from average logits, no auxiliary head"
+  },
+  "defenses": {
+    "JPEG": {
+      "quality": 75,
+      "classifier": "inception_v3"
+    },
+    "Bit-RD": {
+      "bits": 4,
+      "classifier": "inception_v3"
+    },
+    "FD": {
+      "border": "edge pad bottom/right 299->304; author 8x8 transform; crop top-left 299",
+      "classifier": "inception_v3"
+    },
+    "NRP": {
+      "variant": "static NRP.pth",
+      "classifier": "inception_v3"
+    },
+    "RS": {
+      "sigma": 0.5,
+      "samples": 1000,
+      "alpha": 0.001,
+      "noise_batch": 32,
+      "classifier": "author smoothed ResNet50",
+      "abstention": "main ASR includes abstention; other rates also reported"
+    },
+    "R&P": {
+      "repetitions": 30
+    },
+    "HGD": {
+      "variant": "author four-network ensemble"
+    },
+    "NIPS-r3": {
+      "variant": "author mmd ensemble"
+    }
+  },
+  "adaptive": {
+    "policies": [
+      "random",
+      "random_control",
+      "subject",
+      "features",
+      "hybrid_control",
+      "hybrid"
+    ],
+    "source_only": true,
+    "maps": "Grad-CAM + smoothed input-logit gradient",
+    "part_labels_automatic": false,
+    "min_block_side": 8,
+    "candidates": 32,
+    "mass_target_max": 0.8,
+    "quantile_range": [
+      0.35,
+      0.65
+    ],
+    "feature_peaks": 4,
+    "peak_separation_px": 36,
+    "feature_separation_weight": 0.5,
+    "forced_nonidentity": true,
+    "min_abs_angle_rad": 0.05,
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "optional_policy": "feature_spread",
+    "hybrid_random_fraction": 0.7,
+    "feature_spread_peaks": 6,
+    "feature_spread_separation": 24
+  },
+  "blocked": [
+    "PAM",
+    "BSR-PAM",
+    "PAM-TI-DIM"
+  ],
+  "caption_note": "Table4 caption mentions SSA but no SSA row; follow actual rows, do not invent an SSA experiment",
+  "version": "v3",
+  "development_excluded_images": [
+    "ILSVRC2012_val_00010711.png",
+    "ILSVRC2012_val_00047925.png",
+    "ILSVRC2012_val_00024500.png",
+    "ILSVRC2012_val_00036290.png",
+    "ILSVRC2012_val_00023871.png"
+  ],
+  "holdout_note": "995 excludes development cats; differs from 995 common-clean-correct subset"
+}

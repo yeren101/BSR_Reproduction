@@ -1,0 +1,22 @@
+{
+  "repo": "cihangxie/DI-2-FGSM",
+  "folder": "DIM",
+  "commit": "10ffd9b9e94585b6a3b9d6858a9a929dc488fc02",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha": "0e6d11485e94db1c96667e60fe3434a703089355",
+      "size": 1067
+    },
+    {
+      "path": "README.md",
+      "sha": "05666fac80bdef5a40236ef3cc1f67008a3b9546",
+      "size": 2395
+    },
+    {
+      "path": "attack.py",
+      "sha": "2d9991783e0a84bae5834c9905bc912346584650",
+      "size": 6474
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "repo": "anlthms/nips-2017",
+  "commit": "72d09a627a7e0f5aaa9428774708123200bf76b7",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha": "811c7544b2154600318288f434ab90aad9f39e99",
+      "size": 1110
+    },
+    {
+      "path": "README.md",
+      "sha": "e4f24a2976ef0ed1f0d23943204c0d95cf6e3f86",
+      "size": 882
+    },
+    {
+      "path": "mmd/defense_mmd.py",
+      "sha": "6f07a849bd7b0640299aa700841a7764db16ff43",
+      "size": 11350
+    },
+    {
+      "path": "mmd/inception_resnet_v2.py",
+      "sha": "2f690e8d2f70ecde9a55f40375a7f74cd25651c7",
+      "size": 16156
+    },
+    {
+      "path": "mmnta/attack_mmnta.py",
+      "sha": "8f7077c75fa148901dfd0364a941a368ab91e012",
+      "size": 8253
+    },
+    {
+      "path": "mmnta/inception_resnet_v2.py",
+      "sha": "2f690e8d2f70ecde9a55f40375a7f74cd25651c7",
+      "size": 16156
+    },
+    {
+      "path": "mmnta/inception_v3.py",
+      "sha": "cbd94cb53393c35febf8202569653c8f6393b745",
+      "size": 30528
+    },
+    {
+      "path": "mmta/attack_mmta.py",
+      "sha": "8d4222498ad4b3cfc38df59bc0a9a25816680d26",
+      "size": 7282
+    },
+    {
+      "path": "mmta/inception_resnet_v2.py",
+      "sha": "2f690e8d2f70ecde9a55f40375a7f74cd25651c7",
+      "size": 16156
+    },
+    {
+      "path": "mmta/inception_v3.py",
+      "sha": "cbd94cb53393c35febf8202569653c8f6393b745",
+      "size": 30528
+    },
+    {
+      "path": "poster/README.md",
+      "sha": "c0f5078a3dfc8d350d3b81fdf0f91cb9adfda26a",
+      "size": 223
+    },
+    {
+      "path": "poster/attack.py",
+      "sha": "19c711de55e9ca9067a7c484470065548d1d99be",
+      "size": 4033
+    },
+    {
+      "path": "poster/defense.py",
+      "sha": "601dbee7cf99467a51811e5d3c4c0a0d7c661c28",
+      "size": 6324
+    }
+  ]
+}

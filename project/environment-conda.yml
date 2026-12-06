@@ -1,0 +1,7 @@
+name: bsr-tf25
+channels: [conda-forge]
+dependencies:
+  - python=3.8.18
+  - pip=23.3.2
+  - cudatoolkit=11.2
+  - cudnn=8.1

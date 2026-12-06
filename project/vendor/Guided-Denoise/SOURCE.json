@@ -1,0 +1,102 @@
+{
+  "repo": "lfz/Guided-Denoise",
+  "folder": "Guided-Denoise",
+  "commit": "8881ab768d16eaf87342da4ff7dc8271e183e205",
+  "files": [
+    {
+      "path": "README.md",
+      "sha": "78515cdaa5ea6ef8900cc86b0a49e42d8d6a6a74",
+      "size": 1652
+    },
+    {
+      "path": "nips_deploy/LICENSE.txt",
+      "sha": "8dada3edaf50dbc082c9a125058f25def75e625a",
+      "size": 11357
+    },
+    {
+      "path": "nips_deploy/README.md",
+      "sha": "51b47a568eceef0dedd48a199a0175024a430ac4",
+      "size": 903
+    },
+    {
+      "path": "nips_deploy/dataset.py",
+      "sha": "a6625d8d9e61c336e48620475118dcf6fc1e311a",
+      "size": 2605
+    },
+    {
+      "path": "nips_deploy/defense.py",
+      "sha": "424dc22b1c8ce65dcf3e3d9e1c2bdcbf77c0f6f0",
+      "size": 5641
+    },
+    {
+      "path": "nips_deploy/inception.py",
+      "sha": "c7d717d8b9c9cc42217cfc010370c02882cf8f1b",
+      "size": 16384
+    },
+    {
+      "path": "nips_deploy/inceptionresnet.py",
+      "sha": "7bed7ac476f1c5b3ed16be31da6f095241186513",
+      "size": 16396
+    },
+    {
+      "path": "nips_deploy/inceptionresnetv2.py",
+      "sha": "9ce4f6aff2633497f70fe5e3421a3ca588ae301d",
+      "size": 8801
+    },
+    {
+      "path": "nips_deploy/inres.py",
+      "sha": "4af39ad61dc5831ce25754892de36c3a980ec87d",
+      "size": 711
+    },
+    {
+      "path": "nips_deploy/metadata.json",
+      "sha": "a4f2377353a5aff7be26275ee9a4fe7b047de70f",
+      "size": 162
+    },
+    {
+      "path": "nips_deploy/res152_wide.py",
+      "sha": "e25cbdcb5f51b9533f495def1c15553963de0cbe",
+      "size": 742
+    },
+    {
+      "path": "nips_deploy/resnet.py",
+      "sha": "daea09f8847754abf434c1665c0610ca0daf4e94",
+      "size": 9682
+    },
+    {
+      "path": "nips_deploy/resnext.py",
+      "sha": "af40d2bce93512483b9b61155148f08c10aa98b4",
+      "size": 7539
+    },
+    {
+      "path": "nips_deploy/resnext101.py",
+      "sha": "a60ed51ac3cc6297094b0e9847c7e8a923dbaa14",
+      "size": 534
+    },
+    {
+      "path": "nips_deploy/resnext_features/__init__.py",
+      "sha": "e62f415e01805c7f30f18974d1988353d90fd609",
+      "size": 129
+    },
+    {
+      "path": "nips_deploy/resnext_features/resnext101_32x4d_features.py",
+      "sha": "a6081886cc1ef0a4d173d5f7ecfd24f1d64f38bf",
+      "size": 28691
+    },
+    {
+      "path": "nips_deploy/resnext_features/resnext101_64x4d_features.py",
+      "sha": "4d10017a4018ade31073e57983ab6b8c1af4e010",
+      "size": 29555
+    },
+    {
+      "path": "nips_deploy/run_defense.sh",
+      "sha": "4432d00df3c014bd0e875c726237443bfcc32821",
+      "size": 497
+    },
+    {
+      "path": "nips_deploy/v3.py",
+      "sha": "01359a06318a16b4eef78a1d8f1a8a803d85ac6c",
+      "size": 524
+    }
+  ]
+}

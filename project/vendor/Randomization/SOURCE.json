@@ -1,0 +1,32 @@
+{
+  "repo": "cihangxie/NIPS2017_adv_challenge_defense",
+  "folder": "Randomization",
+  "commit": "d7a72be773aa459d60732f83a6735de45c23273c",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha": "bf16f12b7c9471ed1f83a366eac3f09992bc7483",
+      "size": 1066
+    },
+    {
+      "path": "README.md",
+      "sha": "9a84b312c3cc275e8850581c8d9fb3a909fb182b",
+      "size": 2148
+    },
+    {
+      "path": "defense.py",
+      "sha": "75c72d8e3c1c053d43826f3318df730ac0d83eaa",
+      "size": 6008
+    },
+    {
+      "path": "inception_resnet_v2.py",
+      "sha": "b5bcf7de96879f8bb49a43fbbc018ac99e084592",
+      "size": 16349
+    },
+    {
+      "path": "run_defense.sh",
+      "sha": "da8ba31c699de15bbf79583b0cda96ddb06bedf0",
+      "size": 470
+    }
+  ]
+}

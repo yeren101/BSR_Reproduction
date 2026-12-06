@@ -1,0 +1,11 @@
+dist
+tools
+tests
+**/__pycache__
+**/*.pyc
+**/*.pt
+**/*.pth
+**/*.ckpt*
+**/*.safetensors
+project/assets
+project/models

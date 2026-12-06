@@ -1,0 +1,171 @@
+{
+  "repo": "Trustworthy-AI-Group/TransferAttack",
+  "commit": "ae960f546a907a193931a2df12afd0f3fef2e0a5",
+  "files": [
+    {
+      "path": "defense/README.md",
+      "sha": "ae79df430760f44daf9dcdd889900b3cf28ca931",
+      "size": 1375
+    },
+    {
+      "path": "defense/hgd/LICENSE.txt",
+      "sha": "8dada3edaf50dbc082c9a125058f25def75e625a",
+      "size": 11357
+    },
+    {
+      "path": "defense/hgd/README.md",
+      "sha": "9f785806d4d98cb4deae85f0e0916938460b1e69",
+      "size": 1298
+    },
+    {
+      "path": "defense/hgd/dataset.py",
+      "sha": "f46716f727d9ecf3d5cb97c8c286ac89a87e734b",
+      "size": 2614
+    },
+    {
+      "path": "defense/hgd/defense.py",
+      "sha": "5eb9811572b355cd8a161a9194afaad68be49aa7",
+      "size": 5602
+    },
+    {
+      "path": "defense/hgd/inception.py",
+      "sha": "eafc5ad280d5abaaba98bee76cf7d51b6d3283fc",
+      "size": 16361
+    },
+    {
+      "path": "defense/hgd/inceptionresnet.py",
+      "sha": "7bed7ac476f1c5b3ed16be31da6f095241186513",
+      "size": 16396
+    },
+    {
+      "path": "defense/hgd/inceptionresnetv2.py",
+      "sha": "9ce4f6aff2633497f70fe5e3421a3ca588ae301d",
+      "size": 8801
+    },
+    {
+      "path": "defense/hgd/inres.py",
+      "sha": "4af39ad61dc5831ce25754892de36c3a980ec87d",
+      "size": 711
+    },
+    {
+      "path": "defense/hgd/metadata.json",
+      "sha": "a4f2377353a5aff7be26275ee9a4fe7b047de70f",
+      "size": 162
+    },
+    {
+      "path": "defense/hgd/res152_wide.py",
+      "sha": "e25cbdcb5f51b9533f495def1c15553963de0cbe",
+      "size": 742
+    },
+    {
+      "path": "defense/hgd/resnet.py",
+      "sha": "daea09f8847754abf434c1665c0610ca0daf4e94",
+      "size": 9682
+    },
+    {
+      "path": "defense/hgd/resnext.py",
+      "sha": "af40d2bce93512483b9b61155148f08c10aa98b4",
+      "size": 7539
+    },
+    {
+      "path": "defense/hgd/resnext101.py",
+      "sha": "a60ed51ac3cc6297094b0e9847c7e8a923dbaa14",
+      "size": 534
+    },
+    {
+      "path": "defense/hgd/resnext_features/__init__.py",
+      "sha": "e62f415e01805c7f30f18974d1988353d90fd609",
+      "size": 129
+    },
+    {
+      "path": "defense/hgd/resnext_features/resnext101_32x4d_features.py",
+      "sha": "a6081886cc1ef0a4d173d5f7ecfd24f1d64f38bf",
+      "size": 28691
+    },
+    {
+      "path": "defense/hgd/resnext_features/resnext101_64x4d_features.py",
+      "sha": "4d10017a4018ade31073e57983ab6b8c1af4e010",
+      "size": 29555
+    },
+    {
+      "path": "defense/hgd/v3.py",
+      "sha": "01359a06318a16b4eef78a1d8f1a8a803d85ac6c",
+      "size": 524
+    },
+    {
+      "path": "defense/hgd_defense.sh",
+      "sha": "436cc02523f1b94a4c0154ff00be942d178dae23",
+      "size": 636
+    },
+    {
+      "path": "defense/nrp/modules/module_util.py",
+      "sha": "3d8f8b63e27236b660009b63fb7476603292260e",
+      "size": 1631
+    },
+    {
+      "path": "defense/nrp/modules/predict.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "defense/nrp/networks.py",
+      "sha": "6be002e23b281f42a5d1cfdd167fb482c7b11e47",
+      "size": 3144
+    },
+    {
+      "path": "defense/nrp/purify.py",
+      "sha": "a7d5975d948282bb9c4c57514b5aac7f7a32ea4d",
+      "size": 2020
+    },
+    {
+      "path": "defense/nrp/utils.py",
+      "sha": "30241039af9881457045bd72d64966ac1560a38d",
+      "size": 3217
+    },
+    {
+      "path": "defense/nrp_defense.sh",
+      "sha": "a63e35b9c05cd50f379717261575123c5b19286c",
+      "size": 654
+    },
+    {
+      "path": "defense/rs/architectures.py",
+      "sha": "4c0b006a00bb7791eb1e6a3dcd1d67c0aab47829",
+      "size": 1257
+    },
+    {
+      "path": "defense/rs/archs/cifar_resnet.py",
+      "sha": "9703944678946a8475afdaf0b71b854e8bf4c809",
+      "size": 5042
+    },
+    {
+      "path": "defense/rs/core.py",
+      "sha": "d9bc5d6108f62943ef59066a2e66d1bfc6bca643",
+      "size": 5028
+    },
+    {
+      "path": "defense/rs/datasets.py",
+      "sha": "8cb33fabb9ad8b023c4cf452cf6e1cb274c15d70",
+      "size": 5809
+    },
+    {
+      "path": "defense/rs/predict.py",
+      "sha": "0a72901f387952617c77c5f06e9035b0a2867fa9",
+      "size": 2930
+    },
+    {
+      "path": "defense/rs_defense.sh",
+      "sha": "52f336b491eae775cb08c8105a8f585b84f91e36",
+      "size": 477
+    },
+    {
+      "path": "transferattack/input_transformation/pam.py",
+      "sha": "12b612bd6c42b97d2fb794fdfe6fa14ed061be3a",
+      "size": 11568
+    },
+    {
+      "path": "LICENSE",
+      "sha": "d79d6aaf588c799fd5062631d2dac5961cb50e27",
+      "size": 1077
+    }
+  ]
+}

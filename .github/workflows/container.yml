@@ -1,0 +1,70 @@
+name: Verify and publish BSR container
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  container:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      packages: write
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check release contents
+        run: python3 tools/check_release.py
+      - name: Build Linux amd64 image
+        run: |
+          docker build --platform linux/amd64 \
+            --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" \
+            --label "org.opencontainers.image.revision=${GITHUB_SHA}" \
+            -t bsr-notebook:ci .
+      - name: Verify code and notebooks inside the container
+        run: docker run --rm bsr-notebook:ci verify
+      - name: Publish verified image to GHCR
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker tag bsr-notebook:ci "$image:sha-${GITHUB_SHA:0:12}"
+          docker push "$image:sha-${GITHUB_SHA:0:12}"
+          if [[ "$GITHUB_REF" == refs/heads/main ]]; then
+            docker tag bsr-notebook:ci "$image:latest"
+            docker push "$image:latest"
+          fi
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            docker tag bsr-notebook:ci "$image:$GITHUB_REF_NAME"
+            docker push "$image:$GITHUB_REF_NAME"
+          fi
+          echo "## Image published" >> "$GITHUB_STEP_SUMMARY"
+          echo "docker pull $image:sha-${GITHUB_SHA:0:12}" >> "$GITHUB_STEP_SUMMARY"
+          docker logout ghcr.io
+      - name: Attach portable image to a versioned release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          docker tag bsr-notebook:ci "bsr-notebook:$GITHUB_REF_NAME"
+          archive="bsr-notebook-${GITHUB_REF_NAME}-linux-amd64.docker.tar.gz"
+          docker save "bsr-notebook:$GITHUB_REF_NAME" | gzip -1 > "dist/$archive"
+          (cd dist && sha256sum "$archive" > "$archive.sha256")
+          if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release create "$GITHUB_REF_NAME" --verify-tag --title "BSR Notebook $GITHUB_REF_NAME" --notes-file docs/RELEASE_NOTES.md
+          fi
+          gh release upload "$GITHUB_REF_NAME" "dist/$archive" "dist/$archive.sha256" --clobber

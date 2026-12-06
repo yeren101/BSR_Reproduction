@@ -1,0 +1,44 @@
+[
+  {
+    "name": "NRP_archive",
+    "file": "nrp/pretrained_purifiers.zip",
+    "url": "https://drive.usercontent.google.com/download?id=1qWqUS9MKGLC5GxQiqqZsw7z72XCSB8Oc&export=download&confirm=t",
+    "source": "https://github.com/Muzammal-Naseer/NRP#pretrained-purifiers"
+  },
+  {
+    "name": "HGD_InceptionV3",
+    "file": "hgd/denoise_incepv3_012.ckpt",
+    "url": "https://www.dropbox.com/sh/q9ssnbhpx8l515t/AAAaP_-c01YIJYP-78-Xp2Bqa/denoise_incepv3_012.ckpt?dl=1",
+    "source": "https://github.com/lfz/Guided-Denoise/tree/master/nips_deploy"
+  },
+  {
+    "name": "HGD_InceptionResnet",
+    "file": "hgd/denoise_inres_014.ckpt",
+    "url": "https://www.dropbox.com/sh/q9ssnbhpx8l515t/AAB8QCRgulw-C5ZD8bNMCVfka/denoise_inres_014.ckpt?dl=1",
+    "source": "https://github.com/lfz/Guided-Denoise/tree/master/nips_deploy"
+  },
+  {
+    "name": "HGD_Resnet",
+    "file": "hgd/denoise_res_015.ckpt",
+    "url": "https://www.dropbox.com/sh/q9ssnbhpx8l515t/AADiiGw6BSmcJ1_qi5EuHNd-a/denoise_res_015.ckpt?dl=1",
+    "source": "https://github.com/lfz/Guided-Denoise/tree/master/nips_deploy"
+  },
+  {
+    "name": "HGD_Resnext",
+    "file": "hgd/denoise_rex_001.ckpt",
+    "url": "https://www.dropbox.com/sh/q9ssnbhpx8l515t/AAAabRanPPwu3Td9lPG9jdZ0a/denoise_rex_001.ckpt?dl=1",
+    "source": "https://github.com/lfz/Guided-Denoise/tree/master/nips_deploy"
+  },
+  {
+    "name": "NIPS_r3_VGG16",
+    "file": "nips_r3/vgg_16_2016_08_28.tar.gz",
+    "url": "https://storage.googleapis.com/download.tensorflow.org/models/vgg_16_2016_08_28.tar.gz",
+    "source": "https://github.com/anlthms/nips-2017/tree/master/mmd"
+  },
+  {
+    "name": "NIPS_r3_ResNet152",
+    "file": "nips_r3/resnet_v2_152_2017_04_14.tar.gz",
+    "url": "https://storage.googleapis.com/download.tensorflow.org/models/resnet_v2_152_2017_04_14.tar.gz",
+    "source": "https://github.com/anlthms/nips-2017/tree/master/mmd"
+  }
+]

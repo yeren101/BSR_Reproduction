@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-06",
+  "image": "bsr-notebook:2026-12-06-commented",
+  "checks": {
+    "python_comment_and_format_AST": "PASS: 53 existing files; only release output-directory relocation exempted",
+    "upstream_vendor_unchanged": "PASS: 223 file hashes",
+    "shell_comment_only": "PASS: 12 files; executable lines unchanged",
+    "notebook_schema_and_syntax": "PASS: 5 notebooks, 25 code cells",
+    "notebook00_execution": "PASS on local Windows Python3.10 with all download/GPU toggles off",
+    "paired_tests": "PASS: 8 tests, including 100-image balance/48 metrics and legacy 1000",
+    "result_export": "PASS: generated 100/1000-image data included; weights and caches excluded",
+    "BSR_operator_CPU": "PASS on Windows TF2.5; author operator and finite gradient, no classifier or ASR",
+    "model_weights_embedded": false,
+    "independent_image_validation": "PASS: crane validate, 20 layers",
+    "image_application_files": "PASS: 318 file hashes match annotated source",
+    "related_test_suite": "PASS: 14 tests (8 paired, 1 export, 5 mirror/download)"
+  },
+  "not_tested": [
+    "Docker container startup: no local Docker executable/daemon",
+    "Linux full dependency installation",
+    "GPU execution",
+    "Full paper or synthetic paired ASR"
+  ],
+  "image_sha256": "90bf9f84fae3125f2bb10cc209a9a06db903c79f3ed1710142c8d8b35707ab52",
+  "image_id": "sha256:0781ed22c28a32f63f5ca375a50b38df886d831c8be0a7d4cff54e63c8fb69f8"
+}

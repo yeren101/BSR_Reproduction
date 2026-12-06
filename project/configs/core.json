@@ -1,0 +1,32 @@
+{
+  "dataset": "Admix Google Drive exact 1000-image set; canonical filenames changed from .JPEG to .png with byte-identical PNG content",
+  "n_images": 1000,
+  "height": 299,
+  "width": 299,
+  "classes": 1001,
+  "label_offset": "verified labels 1..1000; class 0 is background",
+  "attack": "untargeted BSR",
+  "epsilon_uint8": 16,
+  "iterations": 10,
+  "step_uint8": 1.6,
+  "momentum": 1,
+  "blocks_per_axis": 2,
+  "copies": 20,
+  "seed": 0,
+  "batch": 5,
+  "official_batch": 5,
+  "official_angle": {
+    "distribution": "truncated_normal",
+    "stddev_radians": 0.2
+  },
+  "paper_angle": {
+    "max_degrees": 24,
+    "distribution": "not fully specified"
+  },
+  "bounded24_variant": {
+    "distribution": "uniform",
+    "max_radians": 0.4188790204786391,
+    "status": "engineering assumption"
+  },
+  "status": "Official batch defaults restored. Table1 20/24 adapters ready; PAM blocked. Defense implementations deployed; Table4 recipe alignment incomplete. CUDA pending."
+}

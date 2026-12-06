@@ -1,0 +1,176 @@
+{
+  "n": 1000,
+  "per_quadrant": 250,
+  "subjects_per_class": 40,
+  "classes": [
+    {
+      "name": "tabby",
+      "label": 282,
+      "background_prompt": "a quiet garden with grass and trees, no animals or people"
+    },
+    {
+      "name": "Persian cat",
+      "label": 284,
+      "background_prompt": "a quiet garden with grass and trees, no animals or people"
+    },
+    {
+      "name": "Siamese cat",
+      "label": 285,
+      "background_prompt": "a quiet garden with grass and trees, no animals or people"
+    },
+    {
+      "name": "golden retriever",
+      "label": 208,
+      "background_prompt": "an empty grassy park, no animals or people"
+    },
+    {
+      "name": "Labrador retriever",
+      "label": 209,
+      "background_prompt": "an empty grassy park, no animals or people"
+    },
+    {
+      "name": "German shepherd",
+      "label": 236,
+      "background_prompt": "an empty grassy park, no animals or people"
+    },
+    {
+      "name": "beagle",
+      "label": 163,
+      "background_prompt": "an empty grassy park, no animals or people"
+    },
+    {
+      "name": "pug",
+      "label": 255,
+      "background_prompt": "an empty grassy park, no animals or people"
+    },
+    {
+      "name": "dalmatian",
+      "label": 252,
+      "background_prompt": "an empty grassy park, no animals or people"
+    },
+    {
+      "name": "red fox",
+      "label": 278,
+      "background_prompt": "an empty woodland clearing, no animals or people"
+    },
+    {
+      "name": "Arctic fox",
+      "label": 280,
+      "background_prompt": "an empty woodland clearing, no animals or people"
+    },
+    {
+      "name": "tiger",
+      "label": 293,
+      "background_prompt": "an empty savanna landscape, no animals or people"
+    },
+    {
+      "name": "lion",
+      "label": 292,
+      "background_prompt": "an empty savanna landscape, no animals or people"
+    },
+    {
+      "name": "zebra",
+      "label": 341,
+      "background_prompt": "an empty savanna landscape, no animals or people"
+    },
+    {
+      "name": "African elephant",
+      "label": 387,
+      "background_prompt": "an empty savanna landscape, no animals or people"
+    },
+    {
+      "name": "giant panda",
+      "label": 389,
+      "background_prompt": "an empty bamboo forest, no animals or people"
+    },
+    {
+      "name": "school bus",
+      "label": 780,
+      "background_prompt": "an empty paved road, no vehicles or people"
+    },
+    {
+      "name": "sports car",
+      "label": 818,
+      "background_prompt": "an empty paved road, no vehicles or people"
+    },
+    {
+      "name": "airliner",
+      "label": 405,
+      "background_prompt": "an empty airport runway with blue sky, no aircraft or people"
+    },
+    {
+      "name": "container ship",
+      "label": 511,
+      "background_prompt": "calm open sea water filling the entire frame, viewed from above, no horizon, no boats or people"
+    },
+    {
+      "name": "schooner",
+      "label": 781,
+      "background_prompt": "calm open sea water filling the entire frame, viewed from above, no horizon, no boats or people"
+    },
+    {
+      "name": "canoe",
+      "label": 473,
+      "background_prompt": "calm open sea water filling the entire frame, viewed from above, no horizon, no boats or people"
+    },
+    {
+      "name": "speedboat",
+      "label": 815,
+      "background_prompt": "calm open sea water filling the entire frame, viewed from above, no horizon, no boats or people"
+    },
+    {
+      "name": "bicycle-built-for-two",
+      "label": 445,
+      "background_prompt": "an empty cycling path through a park, no bicycles or people"
+    },
+    {
+      "name": "mountain bike",
+      "label": 672,
+      "background_prompt": "an empty cycling path through a park, no bicycles or people"
+    }
+  ],
+  "image_size": 299,
+  "offcenter_long_side_fraction": 0.42,
+  "centered_long_side_fraction": 0.88,
+  "position": "quadrant centers",
+  "seed": 20261204,
+  "source_models": [
+    "inception_v3",
+    "inception_v4",
+    "inception_resnet_v2",
+    "resnet_v2"
+  ],
+  "target_models": [
+    "inception_v3",
+    "inception_v4",
+    "inception_resnet_v2",
+    "resnet_v2"
+  ],
+  "attack": {
+    "method": "BSR",
+    "batch": 5,
+    "copies": 20,
+    "iterations": 10,
+    "gradient_chunk": 8,
+    "zero_gradient_policy": "zero",
+    "seed": 0,
+    "epsilon_uint8": 16
+  },
+  "models": {
+    "generation": {
+      "repo": "stabilityai/sdxl-turbo",
+      "revision": "71153311d3dbb46851df1931d3ca6e939de83304"
+    },
+    "grounding": {
+      "repo": "IDEA-Research/grounding-dino-tiny",
+      "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71"
+    },
+    "sam2": {
+      "repo": "facebook/sam2.1-hiera-tiny",
+      "revision": "de431c4043854a71d8101e17995dfe596bf101a5",
+      "checkpoint": "sam2.1_hiera_tiny.pt",
+      "config": "configs/sam2.1/sam2.1_hiera_t.yaml"
+    }
+  },
+  "sam2_code_commit": "2b90b9f5ceec907a1c18123530e92e794ad901a4"
+}

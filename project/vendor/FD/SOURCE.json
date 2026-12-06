@@ -1,0 +1,57 @@
+{
+  "repo": "zihaoliu123/Feature-Distillation-DNN-Oriented-JPEG-Compression-Against-Adversarial-Examples",
+  "folder": "FD",
+  "commit": "b5d523397157f6b9f561b88a79726efeec26e98f",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha": "2737c57f9f069b71ee2fd1f23600f601d1e1a14b",
+      "size": 1066
+    },
+    {
+      "path": "README.md",
+      "sha": "adb9b08ade65e8b2c2fd1019b4d863e45f286488",
+      "size": 2532
+    },
+    {
+      "path": "utils/__init__.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0
+    },
+    {
+      "path": "utils/feature_distillation.py",
+      "sha": "d5bf3e391c2939c503140699240e44d97d3e458f",
+      "size": 3319
+    },
+    {
+      "path": "utils/load_externals.py",
+      "sha": "f571e24ebd4b38aa491126fe44b00d9f5c7a2f90",
+      "size": 1928
+    },
+    {
+      "path": "utils/median.py",
+      "sha": "7507c9f2a575ca7f2a284af623051ebeb80068d7",
+      "size": 8089
+    },
+    {
+      "path": "utils/output.py",
+      "sha": "db9142ed21ff4711523c2d603c4e868ce4ff6695",
+      "size": 2083
+    },
+    {
+      "path": "utils/parameter_parser.py",
+      "sha": "3f7816023f93c0862a4f4f8f49b86bbc5110cb7e",
+      "size": 979
+    },
+    {
+      "path": "utils/squeeze.py",
+      "sha": "15ecc3f0601c7305fa0dc3e3be903dd99764f0e6",
+      "size": 10624
+    },
+    {
+      "path": "utils/visualization.py",
+      "sha": "512e396b6baa6ba242ae55d8c20688fa7b3963c9",
+      "size": 536
+    }
+  ]
+}
